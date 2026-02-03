@@ -5,24 +5,27 @@
 // Restituire la data di nascita dello chef
 
 
-function getChefBirthday(id){
+async function getChefBirthday(id){
     // const url = `https://dummyjson.com/recipes/${id}`;
     // console.log(url);
-    return new Promise((resolve, reject) => {
-    const url = `https://dummyjson.com/recipes/${id}`;
-    console.log(url);
-
-    fetch(url)
-        .then(res => res.json())
-        .then(data => resolve(data.name, data.userId))
-        
-    })
-
-    
+    const recipeResponse = await fetch (`https://dummyjson.com/recipes/${id}`);
+    const recipe = await recipeResponse.json;
+    console.log(recipe);
+    const chefResponse = await fetch(`https://dummyjson.com/recipes/${recipe.userId}`)
+    const chef = chefResponse.json;
+    return chef.birthDate;
 }
-getChefBirthday(1)
-.then(id => console.log(id))
 
+
+(async() => {
+    try{
+        const birthday = await getChefBirthday(1);
+        console.log(birthday);
+        
+    } catch {
+        console.error(error.message)
+    }
+} )();
 
 
 
