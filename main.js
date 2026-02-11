@@ -13,7 +13,7 @@ async function getChefBirthday(id){
     
     const recipe = await recipeResponse.json(); // ottieni direttamente l’oggetto JSON 
     console.log(recipe);
-    const chefResponse = await fetch(`https://dummyjson.com/recipes/${recipe.userId}`)
+    const chefResponse = await fetch(`https://dummyjson.com/users/${recipe.userId}`)
     const chef = await chefResponse.json();
     return chef.birthDate;
 }
